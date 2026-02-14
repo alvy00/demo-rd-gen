@@ -13,7 +13,9 @@ export default function Home() {
     const generateRoadmap = async () => {
         setLoading(true);
         try {
-            const res = await axios.post("/api", { query });
+            const res = await axios.post("https://demo-rd-gen.vercel.app/api", {
+                query,
+            });
             setRoadmap(res.data.roadmap);
         } catch (error) {
             console.error(error);
